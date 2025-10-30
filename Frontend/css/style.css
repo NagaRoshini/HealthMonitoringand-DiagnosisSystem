@@ -1,0 +1,266 @@
+/* ----------------------------------
+   Global Styles
+---------------------------------- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  background-image: url('../images/background.webp'); /* consistent background */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+h1, h2 {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ----------------------------------
+   Header & Footer - unified for all pages
+---------------------------------- */
+header, footer {
+  text-align: center;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 1200px;
+  margin: 20px auto;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  background: rgba(0,0,50,0.7); /* semi-transparent overlay */
+  color: #fff;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #00d4ff;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2rem;
+  color: #fff;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.5);
+  margin-top: 5px;
+}
+
+/* Footer back button */
+footer a.back-btn {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 8px 14px;
+  background-color: #007bff;
+  color: white;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+footer a.back-btn:hover {
+  background-color: #0056b3;
+}
+
+/* ----------------------------------
+   Home Page Styles (index.html)
+---------------------------------- */
+body.home-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 100vh;
+  text-align: center;
+  color: #fff;
+}
+
+.menu-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin: 30px 0 40px 0;
+}
+
+.menu-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #333;
+  padding: 18px 25px;
+  border-radius: 15px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.menu-btn i {
+  font-size: 1.5rem;
+}
+
+.menu-btn:hover {
+  background-color: #007bff;
+  color: #fff;
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+}
+
+
+/* ----------------------------------
+   Forms (diagnosis, OP registration, payment)
+---------------------------------- */
+.form-container {
+  max-width: 650px;
+  margin: 40px auto;
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 35px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.form-container h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #007bff;
+  font-size: 1.8rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.4);
+}
+
+input[type="radio"] {
+  margin-left: 10px;
+  margin-right: 6px;
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+textarea {
+  resize: none;
+  min-height: 80px;
+  font-family: 'Roboto', sans-serif;
+  padding: 12px 15px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #007bff, #00d4ff);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(90deg, #0056b3, #0096c7);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ----------------------------------
+   Hospitals Page (hospitals.html)
+---------------------------------- */
+#map {
+  width: 90%;
+  height: 600px;
+  margin: 30px auto;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+
+.nearby-hospital-location {
+  width: 95%;
+  height: 550px;
+  margin: 25px auto;
+  border-radius: 15px;
+}
+
+/* ----------------------------------
+   Receipt Page (receipt.html)
+---------------------------------- */
+.receipt-box {
+  max-width: 500px;
+  margin: 40px auto;
+  background-color: rgba(255,255,255,0.95);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  text-align: left;
+}
+
+.download-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #28a745, #71e75c);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.download-btn:hover {
+  background: linear-gradient(90deg, #1e7e34, #3ac34d);
+  transform: translateY(-3px);
+}
+
+/* ----------------------------------
+   About Page (about.html)
+---------------------------------- */
+body.about-page main {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  background-color: rgba(255,255,255,0.95);
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  color: #333;
+  line-height: 1.6;
+}
+

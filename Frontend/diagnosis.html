@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Health Diagnosis</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body> 
+
+  <div class="container">
+    <header>
+      <h1>🩺 Smart Health Diagnosis</h1>
+      <p class="subtitle">Enter your details to get instant AI-based diagnosis</p>
+    </header>
+
+    <form id="diagnosisForm" class="form-container">
+      <!-- Existing Inputs -->
+      <label>Age</label>
+      <input type="number" name="age" required />
+      <label>Blood Pressure (mmHg)</label>
+      <input type="number" name="bp" required />
+      <label>Blood Sugar (mg/dL)</label>
+      <input type="number" name="sugar" required />
+      <label>Cholesterol (mg/dL)</label>
+      <input type="number" name="cholesterol" required />
+
+      <label>Fever</label>
+      <div class="radio-group">
+        <label><input type="radio" name="fever" value="1" required /> Yes</label>
+        <label><input type="radio" name="fever" value="0" required /> No</label>
+      </div>
+
+      <label>Cough</label>
+      <div class="radio-group">
+        <label><input type="radio" name="cough" value="1" required /> Yes</label>
+        <label><input type="radio" name="cough" value="0" required /> No</label>
+      </div>
+
+      <label>Fatigue</label>
+      <div class="radio-group">
+        <label><input type="radio" name="fatigue" value="1" required /> Yes</label>
+        <label><input type="radio" name="fatigue" value="0" required /> No</label>
+      </div>
+
+      <label>Nausea</label>
+      <div class="radio-group">
+        <label><input type="radio" name="nausea" value="1" required /> Yes</label>
+        <label><input type="radio" name="nausea" value="0" required /> No</label>
+      </div>
+
+      <label>Headache</label>
+      <div class="radio-group">
+        <label><input type="radio" name="headache" value="1" required /> Yes</label>
+        <label><input type="radio" name="headache" value="0" required /> No</label>
+      </div>
+
+      <label>Shortness of Breath</label>
+      <div class="radio-group">
+        <label><input type="radio" name="breath" value="1" required /> Yes</label>
+        <label><input type="radio" name="breath" value="0" required /> No</label>
+      </div>
+
+      <!-- District -->
+      <label>Select Your District</label>
+      <select name="district" required>
+        <option value="">-- Select District --</option>
+        <option value="Anantapur">Anantapur</option>
+        <option value="Chittoor">Chittoor</option>
+        <option value="East Godavari">East Godavari</option>
+        <option value="Guntur">Guntur</option>
+        <option value="Krishna">Krishna</option>
+        <option value="Kurnool">Kurnool</option>
+        <option value="Nellore">Nellore</option>
+        <option value="Prakasam">Prakasam</option>
+        <option value="Srikakulam">Srikakulam</option>
+        <option value="Visakhapatnam">Visakhapatnam</option>
+        <option value="Vizianagaram">Vizianagaram</option>
+        <option value="West Godavari">West Godavari</option>
+        <option value="YSR Kadapa">YSR Kadapa</option>
+        <option value="Others">Others</option>
+      </select>
+
+      <label>Additional Info</label>
+      <textarea name="extra" rows="4" placeholder="Enter any extra details..."></textarea>
+
+      <button type="submit" class="submit-btn">🔍 Get Diagnosis</button>
+    </form>
+
+    <div id="result" class="result-box"></div>
+  </div>
+  
+  <script>
+    document.getElementById("diagnosisForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const payload = {
+        age: Number(document.querySelector("input[name=age]").value),
+        bp: Number(document.querySelector("input[name=bp]").value),
+        sugar: Number(document.querySelector("input[name=sugar]").value),
+        cholesterol: Number(document.querySelector("input[name=cholesterol]").value),
+        fever: Number(document.querySelector("input[name=fever]:checked").value),
+        cough: Number(document.querySelector("input[name=cough]:checked").value),
+        fatigue: Number(document.querySelector("input[name=fatigue]:checked").value),
+        nausea: Number(document.querySelector("input[name=nausea]:checked").value),
+        headache: Number(document.querySelector("input[name=headache]:checked").value),
+        breath: Number(document.querySelector("input[name=breath]:checked").value),
+        district: document.querySelector("select[name=district]").value,
+        extra: document.querySelector("textarea[name=extra]").value
+      };
+
+      try {
+        const response = await fetch("http://127.0.0.1:5000/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        // Save result for OP Registration form
+        localStorage.setItem("diagnosisResult", JSON.stringify(result));
+
+        // Display diagnosis & nearby hospitals
+        document.getElementById("result").innerHTML = `
+          <h3>🧠 Predicted Disease: ${result.disease}</h3>
+          <p><strong>Condition:</strong> ${result.condition}</p>
+          <p><strong>Suggestion:</strong> ${result.suggestion}</p>
+          ${
+            result.nearby_hospitals && result.nearby_hospitals.length > 0
+              ? `<h4>🏥 Nearby Hospitals in ${payload.district}:</h4>
+                 <ul>
+                   ${result.nearby_hospitals.map(h => `<li>${h.name} - OP Fee: ₹${h.fee}</li>`).join('')}
+                 </ul>`
+              : '<p>No nearby hospitals found.</p>'
+          }
+        `;
+      } catch (err) {
+        document.getElementById("result").innerHTML =
+          "<p style='color:red;'>⚠️ Error connecting to backend.</p>";
+      }
+    });
+  </script>
+
+</body>
+</html>

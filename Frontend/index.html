@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Diagnosis System - Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Include Font Awesome for icons -->
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 80vh; /* Hero height */
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(70%); /* slightly dark background */
+    }
+
+    .hero-text {
+      position: absolute;
+      bottom: 50px; /* Moves text down near bottom */
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+    }
+
+    .hero-text h2 {
+      color: #007BFF; /* Blue color */
+      font-size: 3rem;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .hero-text p {
+      color: #007BFF; /* Blue color */
+      font-size: 1.2rem;
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto 20px auto;
+    }
+
+    .get-started-btn {
+      background-color: #007BFF; /* Blue button */
+      color: white;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .get-started-btn:hover {
+      background-color: #0056b3; /* Darker blue on hover */
+      transform: scale(1.05);
+    }
+  </style>
+
+</head>
+<body class="home-page">
+
+  <!-- Header -->
+  <header>
+    <h1>Welcome to Health Monitoring and Diagnosis System</h1>
+    <p>Symptom-based severity analysis with hospital visit guidance and nearby hospital suggestions.</p>
+  </header>
+
+  <main>
+  <div class="image-container">
+    <!-- Navigation Buttons on top of the image -->
+    <div class="menu-container">
+      <a href="diagnosis.html" class="menu-btn"><i class="fa-solid fa-stethoscope"></i> Health Diagnosis</a>
+      <a href="hospitals.html" class="menu-btn"><i class="fa-solid fa-hospital"></i> Nearby Hospitals</a>
+      <a href="op_registration.html" class="menu-btn"><i class="fa-solid fa-file-signature"></i> OP Registration</a>
+      <a href="payment.html" class="menu-btn"><i class="fa-solid fa-credit-card"></i> Payment</a>
+      <a href="receipt.html" class="menu-btn"><i class="fa-solid fa-receipt"></i> Receipt</a>
+      <a href="about.html" class="menu-btn"><i class="fa-solid fa-circle-info"></i> About Us</a>
+    </div>
+      
+
+    <div class="hero-text">
+        <h2>Your Health, Our Priority</h2>
+        <p>Our Health  Monitoring and Diagnosis System helps you analyze your symptoms, understand possible health issues,
+          and guides you with accurate recommendations for medical attention. Stay informed and take timely
+          action to maintain your well-being .</p>
+        
+      </div>
+    <div 
+    style="
+        /* Appearance matching the image */
+        background-color: #38385E; /* Dark blue/purple background */
+        color: white; /* White text color */
+        text-align: center; /* Center the text */
+        padding: 20px; /* Space inside the bar */
+        
+        /* Positioning to push it to the very bottom */
+        position: fixed; /* Makes the element stay in place relative to the viewport */
+        bottom: 0; /* Aligns the bottom edge to the bottom of the viewport */
+        width: 100%; /* Ensures it spans the full width of the screen */
+        left: 0; /* Ensures it starts from the left edge (good practice with fixed positioning) */
+        z-index: 1000; /* Optional: ensures it sits above other content */
+    "
+>
+    © 2025 Health Diagnosis System. All rights reserved. | Developed with ❤️
+    </div>
+
+  
+  
+</main>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OP Registration - Health Diagnosis System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="op-page">
+
+<header>
+  <h1>Outpatient (OP) Registration</h1>
+  <p>Fill in the details to book your appointment</p>
+</header>
+
+<main>
+  <form id="opForm" class="form-container">
+    <!-- Patient Details -->
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+    <label for="age">Age</label>
+    <input type="number" id="age" name="age" placeholder="Enter your age" required>
+
+    <label for="gender">Gender</label>
+    <select id="gender" name="gender" required>
+      <option value="">Select Gender</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="contact">Contact Number</label>
+    <input type="tel" id="contact" name="contact" placeholder="Enter your contact number" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+    <!-- Appointment Details -->
+    <label for="district">District</label>
+    <select id="district" name="district" required>
+      <option value="">Select District</option>
+      <option value="Anantapur">Anantapur</option>
+      <option value="Chittoor">Chittoor</option>
+      <option value="Guntur">Guntur</option>
+      <option value="Visakhapatnam">Visakhapatnam</option>
+      <option value="Krishna">Krishna</option>
+      <option value="Kurnool">Kurnool</option>
+      <option value="Nellore">Nellore</option>
+      <option value="Prakasam">Prakasam</option>
+      <option value="Srikakulam">Srikakulam</option>
+      <option value="Vizianagaram">Vizianagaram</option>
+      <option value="West Godavari">West Godavari</option>
+      <option value="East Godavari">East Godavari</option>
+      <option value="YSR Kadapa">YSR Kadapa</option>
+      <option value="Others">Others</option>
+    </select>
+
+    <label for="hospital">Select Hospital</label>
+    <select id="hospital" name="hospital" required>
+      <option value="">Select Hospital</option>
+    </select>
+
+    <label for="fee">OP Fee</label>
+    <input type="text" id="fee" name="fee" placeholder="Fee will appear here" readonly>
+
+    <label for="date">Appointment Date</label>
+    <input type="date" id="date" name="date" required>
+
+    <label for="time">Appointment Time</label>
+    <input type="time" id="time" name="time" required>
+
+    <label for="address">Address</label>
+    <textarea id="address" name="address" placeholder="Enter your address" rows="3"></textarea>
+
+    <!-- Submit -->
+    <button type="submit" class="submit-btn">Submit Registration</button>
+  </form>
+</main>
+
+<footer>
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+  <p>© 2025 Health Diagnosis System</p>
+</footer>
+
+<script>
+  const hospitalSelect = document.getElementById("hospital");
+  const feeInput = document.getElementById("fee");
+  const districtSelect = document.getElementById("district");
+
+  let hospitalsData = [];
+
+  // Retrieve diagnosis result from localStorage (from diagnosis form)
+  const patientData = JSON.parse(localStorage.getItem("diagnosisResult"));
+
+  // Function to update hospitals dropdown based on selected district
+  function updateHospitals(district) {
+    hospitalSelect.innerHTML = '<option value="">Select Hospital</option>';
+    feeInput.value = "";
+
+    if (patientData && district === patientData.district) {
+      hospitalsData = patientData.nearby_hospitals || [];
+      hospitalsData.forEach((h, index) => {
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent = h.name;
+        hospitalSelect.appendChild(option);
+      });
+    } else {
+      hospitalsData = [];
+    }
+  }
+
+  // Pre-fill district and hospitals if diagnosis data exists
+  if (patientData) {
+    districtSelect.value = patientData.district;
+    updateHospitals(patientData.district);
+  }
+
+  // Update hospitals dynamically when district changes
+  districtSelect.addEventListener("change", function() {
+    updateHospitals(this.value);
+  });
+
+  // Display OP fee when hospital selected
+  hospitalSelect.addEventListener("change", function() {
+    const index = this.value;
+    feeInput.value = index !== "" ? hospitalsData[index].fee : "";
+  });
+
+  // Handle OP form submission
+  document.getElementById("opForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    // Get selected hospital details
+    let selectedHospital = "N/A";
+    let selectedFee = 500; // default fallback
+
+    if (hospitalSelect.value !== "") {
+      const index = parseInt(hospitalSelect.value);
+      selectedHospital = hospitalsData[index].name;
+      selectedFee = Number(hospitalsData[index].fee);
+    }
+
+    // Collect OP registration data
+    const opData = {
+      name: document.getElementById("name").value,
+      age: document.getElementById("age").value,
+      gender: document.getElementById("gender").value,
+      contact: document.getElementById("contact").value,
+      email: document.getElementById("email").value,
+      district: districtSelect.value || "",
+      hospital: selectedHospital,
+      fee: selectedFee,
+      date: document.getElementById("date").value,
+      time: document.getElementById("time").value,
+      address: document.getElementById("address").value
+    };
+
+    // Save to localStorage for payment page
+    localStorage.setItem("opRegistrationData", JSON.stringify(opData));
+    localStorage.setItem("receiptPatientData", JSON.stringify(opData));
+
+    // Redirect to payment page
+    window.location.href = "payment.html";
+  });
+</script>
+
+</body>
+</html>
